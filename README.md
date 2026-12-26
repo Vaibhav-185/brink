@@ -1,3 +1,49 @@
+# Haffa with an on/off shortcut
+
+Turn the edges of your MacBook trackpad into controls, and switch them off while you type.
+
+**Tap ⌘, tap ⌘ again, then tap ⌥** to turn all gestures off. Do it again to turn them back on.
+
+> This is an unofficial version of Haffa, which is based on Brink. The shortcut was added in
+> December 2026. The original credits and licence are kept below.
+
+## Install (about 10 minutes)
+
+You need macOS 13 or later. There is no ready-made download yet, so you build the app yourself.
+Open the **Terminal** app and run each step.
+
+**1. Install the tools** (needs [Homebrew](https://brew.sh)):
+
+```bash
+xcode-select --install
+brew install node pnpm
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+Press Enter to accept Rust’s default. Then close Terminal and open it again.
+
+**2. Download and build:**
+
+```bash
+git clone https://github.com/Vaibhav-185/brink.git haffa
+cd haffa
+pnpm install
+pnpm build:local
+open src-tauri/target/release/bundle/macos
+```
+
+**3. Set up:**
+
+1. Drag `Haffa.app` into Applications and open it. Look for it in the menu bar.
+2. Allow Accessibility access when macOS asks.
+3. Slide one finger along the right edge of the trackpad to change the volume.
+
+If nothing happens, open Haffa’s settings and check whether **Only with Fn or ⌥** is on.
+
+---
+
+The rest of this page is the original Haffa documentation.
+
 # Haffa (حافة)
 
 Turn the edges of your MacBook trackpad into controls. Slide the right edge for volume, the left
